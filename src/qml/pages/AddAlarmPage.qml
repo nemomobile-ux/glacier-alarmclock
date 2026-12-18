@@ -7,8 +7,21 @@ Page {
 
     property variant alarmModel
     property variant selectedAlarm: null;
+    // Letters of the selected days (mtwTfsS); empty for an alarm that rings once
+    property string daysOfWeek: ""
 
-    onSelectedAlarmChanged: {
+    function updateDaysOfWeek() {
+        var str = ''
+        for (var i = 0; i < daysOfWeekModel.count; i++) {
+            var it = daysOfWeekModel.get(i);
+            if (it.enabled) {
+                str += it.letter
+            }
+        }
+        daysOfWeek = str
+    }
+
+    Component.onCompleted: {
         var i;
         if (selectedAlarm !== null) {
             for (i = 0; i < daysOfWeekModel.count; i++) {
@@ -21,6 +34,7 @@ Page {
                 daysOfWeekModel.setProperty(i, "enabled", true);
             }
         }
+        updateDaysOfWeek()
     }
 
     headerTools: HeaderToolsLayout {
@@ -100,9 +114,14 @@ Page {
                         checked: model.enabled;
                         onCheckedChanged: {
                             model.enabled = checked
+                            mainPage.updateDaysOfWeek()
                         }
                     }
                 }
+            }
+
+            Label {
+                text: enabledDaysOfWeek(mainPage.daysOfWeek)
             }
         }
 
@@ -121,13 +140,6 @@ Page {
             primary: true;
             width: parent.width/2;
             onClicked: {
-                var daysOfWeekStr = ''
-                for (var i = 0; i < daysOfWeekModel.count; i++) {
-                    var it = daysOfWeekModel.get(i);
-                    if (it.enabled) {
-                        daysOfWeekStr += it.letter
-                    }
-                }
                 var alarm;
                 if (selectedAlarm !== null) {
                     alarm = selectedAlarm;
@@ -137,7 +149,7 @@ Page {
                 alarm.title = qsTr("Alarm")
                 alarm.hour = timePicker.currentTime.getHours();
                 alarm.minute = timePicker.currentTime.getMinutes();
-                alarm.daysOfWeek = daysOfWeekStr
+                alarm.daysOfWeek = mainPage.daysOfWeek
                 alarm.enabled = true;
                 alarm.save();
                 window.pageStack.pop();
