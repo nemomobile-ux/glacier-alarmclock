@@ -39,7 +39,7 @@ Page {
 
     headerTools: HeaderToolsLayout {
         id: tools
-        title: qsTr("Add alarm")
+        title: (selectedAlarm !== null) ? qsTr("Edit alarm") : qsTr("Add alarm")
         showBackButton: true;
 
     }
