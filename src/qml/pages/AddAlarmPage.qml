@@ -132,16 +132,20 @@ Page {
 
 
 
+    // Two buttons with a gap between them and around them, as in the dialogs of Nemo.Controls
     Row {
         id: buttonsRow
         anchors.bottom: parent.bottom;
-        width: parent.width
+        anchors.left: parent.left
+        anchors.margins: Theme.itemSpacingSmall
+        width: parent.width - 2 * Theme.itemSpacingSmall
         height: childrenRect.height
+        spacing: Theme.itemSpacingSmall
         Button {
             id: saveButton
             text: (selectedAlarm !== null) ? qsTr("Update") : qsTr("Add")
             primary: true;
-            width: parent.width/2;
+            width: (parent.width - parent.spacing) / 2
             onClicked: {
                 var alarm;
                 if (selectedAlarm !== null) {
@@ -163,7 +167,7 @@ Page {
             id: deleteButton
             text: qsTr("Delete");
             visible: (selectedAlarm !== null)
-            width: parent.width/2
+            width: (parent.width - parent.spacing) / 2
             onClicked: {
                 selectedAlarm.deleteAlarm()
                 window.pageStack.pop();
@@ -174,7 +178,7 @@ Page {
             id: cancelButton
             visible: (selectedAlarm === null)
             text: qsTr("Cancel")
-            width: parent.width/2;
+            width: (parent.width - parent.spacing) / 2
             onClicked: {
                 window.pageStack.pop();
             }
