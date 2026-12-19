@@ -32,6 +32,9 @@ ApplicationWindow {
     // transforms letter based selection of days in week (mtwTfsS) to string using short_name
     function enabledDaysOfWeek(str) {
         var ret = '';
+        if (str.length === 0) {
+            return qsTr("Once");
+        }
         if (str.length === 7) {
             return qsTr("Whole week");
         }
