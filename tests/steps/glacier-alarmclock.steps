@@ -14,6 +14,8 @@ shot 01-portrait-no-alarms
 click addAlarmButton
 waitfor pageStack.depth === 2 && !pageStack.busy
 expect pageStack.currentItem.daysOfWeek === "mtwTfsS"
+# A gap between the buttons at the bottom
+expect __steps.item("buttonsRow").spacing > 0
 click timeField
 key Left
 key Left
