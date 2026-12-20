@@ -10,8 +10,11 @@ jobs:
     uses: nemomobile-ux/.github/.github/workflows/build-test.yml@v2
     with:
       package: glacier-alarmclock
-      # Only the tests need these: Qt Quick Test with its QML modules, and Nemo.Controls
-      extra-packages: cmake(Qt6QuickTest) qt6-declarative-imports qtquickcontrols-nemo
+      # Only the tests need these: Qt Quick Test with its QML modules, Nemo.Controls, and the font and the icons of the
+      # theme for the screenshots of ui_steps
+      extra-packages: >-
+        cmake(Qt6QuickTest) qt6-declarative-imports qtquickcontrols-nemo
+        google-opensans-fonts nemo-theme-glacier
       plain: |
         cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTS=ON
         cmake --build build

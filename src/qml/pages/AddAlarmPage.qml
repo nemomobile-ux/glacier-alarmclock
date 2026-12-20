@@ -86,6 +86,7 @@ Page {
 
 
             TextField{
+                id: timeField
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: Qt.formatDateTime(timePicker.currentTime, "HH:mm");
                 width: Theme.itemWidthSmall
@@ -101,6 +102,7 @@ Page {
 
 
             Grid {
+                id: daysGrid
 
                 spacing: Theme.itemSpacingMedium
                 columns: 2
@@ -136,6 +138,7 @@ Page {
         width: parent.width
         height: childrenRect.height
         Button {
+            id: saveButton
             text: (selectedAlarm !== null) ? qsTr("Update") : qsTr("Add")
             primary: true;
             width: parent.width/2;
@@ -157,6 +160,7 @@ Page {
             }
         }
         Button {
+            id: deleteButton
             text: qsTr("Delete");
             visible: (selectedAlarm !== null)
             width: parent.width/2
@@ -167,6 +171,7 @@ Page {
         }
 
         Button {
+            id: cancelButton
             visible: (selectedAlarm === null)
             text: qsTr("Cancel")
             width: parent.width/2;

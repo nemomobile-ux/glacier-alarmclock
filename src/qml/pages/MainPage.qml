@@ -28,6 +28,7 @@ Page {
 //                }
 //            },
             ToolButton {
+                id: addAlarmButton
                 iconSource: "image://theme/plus"
                 onClicked: {
                     window.pageStack.push(Qt.resolvedUrl("AddAlarmPage.qml"), {alarmModel: alarmModel, selectedAlarm: null})
@@ -44,6 +45,7 @@ Page {
         model: alarmModel
 
         delegate: ListViewItemWithActions {
+            id: alarmItem
             label: pad2(model.hour) + ":" + pad2(model.minute)
             description: model.enabled ? enabledDaysOfWeek(model.daysOfWeek) : qsTr("Disabled")
             showNext: false

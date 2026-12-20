@@ -1,0 +1,125 @@
+# glacier-alarmclock (Clock): the empty alarm list, adding an alarm for some days and one that rings once, Cancel,
+# editing and deleting an alarm, in portrait (720x1440) and landscape (1280x800).
+# QML_IMPORT_PATH of the test points to the stand-in of Nemo.Alarms in tests/imports, which keeps the alarms in a
+# ListModel without timed. The steps reach that model as pageStack.get(0).data[0].resources[0]: the list page has
+# no property for it.
+js __window.width = 720
+js __window.height = 1440
+waitfor pageStack.depth === 1 && !pageStack.busy
+expect pageStack.get(0).data[0].resources[0].count === 0
+wait 1000
+shot 01-portrait-no-alarms
+
+# A new alarm: all days are on. The time comes from the text field below the dial.
+click addAlarmButton
+waitfor pageStack.depth === 2 && !pageStack.busy
+expect pageStack.currentItem.daysOfWeek === "mtwTfsS"
+click timeField
+key Left
+key Left
+key Left
+key Left
+key Left
+type 0730
+key Return
+expect __window.activeFocusItem.text === "07:30"
+# Tuesday and Thursday off. The days come from a Repeater: click finds only the first one, so the steps click
+# each day through the grid.
+js __steps.item("daysGrid").children[1].click()
+js __steps.item("daysGrid").children[3].click()
+expect pageStack.currentItem.daysOfWeek === "mwfsS"
+wait 500
+shot 02-portrait-add-weekdays
+click saveButton
+waitfor pageStack.depth === 1 && !pageStack.busy
+expect pageStack.get(0).data[0].resources[0].count === 1
+expect pageStack.get(0).data[0].resources[0].get(0).hour === 7
+expect pageStack.get(0).data[0].resources[0].get(0).minute === 30
+expect pageStack.get(0).data[0].resources[0].get(0).daysOfWeek === "mwfsS"
+expect pageStack.get(0).data[0].resources[0].get(0).enabled
+
+# An alarm that rings once: all days off
+click addAlarmButton
+waitfor pageStack.depth === 2 && !pageStack.busy
+click timeField
+key Left
+key Left
+key Left
+key Left
+key Left
+type 2215
+key Return
+js __steps.item("daysGrid").children[0].click()
+js __steps.item("daysGrid").children[1].click()
+js __steps.item("daysGrid").children[2].click()
+js __steps.item("daysGrid").children[3].click()
+js __steps.item("daysGrid").children[4].click()
+js __steps.item("daysGrid").children[5].click()
+js __steps.item("daysGrid").children[6].click()
+expect pageStack.currentItem.daysOfWeek === ""
+wait 500
+shot 03-portrait-add-once
+click saveButton
+waitfor pageStack.depth === 1 && !pageStack.busy
+expect pageStack.get(0).data[0].resources[0].count === 2
+expect pageStack.get(0).data[0].resources[0].get(1).daysOfWeek === ""
+wait 500
+shot 04-portrait-two-alarms
+
+# Cancel adds nothing
+click addAlarmButton
+waitfor pageStack.depth === 2 && !pageStack.busy
+click cancelButton
+waitfor pageStack.depth === 1 && !pageStack.busy
+expect pageStack.get(0).data[0].resources[0].count === 2
+
+# A tap on an alarm opens it with its time and days, and Update and Delete buttons
+# click takes the first row of the list
+click alarmItem
+waitfor pageStack.depth === 2 && !pageStack.busy
+expect pageStack.currentItem.daysOfWeek === "mwfsS"
+wait 500
+shot 05-portrait-edit
+click timeField
+key Left
+key Left
+key Left
+key Left
+key Left
+type 0745
+key Return
+js __steps.item("daysGrid").children[1].click()
+expect pageStack.currentItem.daysOfWeek === "mtwfsS"
+click saveButton
+waitfor pageStack.depth === 1 && !pageStack.busy
+expect pageStack.get(0).data[0].resources[0].count === 2
+expect pageStack.get(0).data[0].resources[0].get(0).minute === 45
+expect pageStack.get(0).data[0].resources[0].get(0).daysOfWeek === "mtwfsS"
+
+# Landscape: the list, and the alarm page with the dial on the left
+js __window.width = 1280
+js __window.height = 800
+wait 1000
+shot 06-landscape-alarms
+# The second row, through the view: click finds only the first row
+js __steps.item("listView").itemAtIndex(1).clicked()
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 500
+shot 07-landscape-edit-once
+
+# Delete removes the alarm
+click deleteButton
+waitfor pageStack.depth === 1 && !pageStack.busy
+expect pageStack.get(0).data[0].resources[0].count === 1
+click addAlarmButton
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 500
+shot 08-landscape-add
+click cancelButton
+waitfor pageStack.depth === 1 && !pageStack.busy
+
+# Back to portrait with one alarm
+js __window.width = 720
+js __window.height = 1440
+wait 1000
+shot 09-portrait-one-alarm
