@@ -13,6 +13,7 @@ shot 01-portrait-no-alarms
 # A new alarm: all days are on. The time comes from the text field below the dial.
 click addAlarmButton
 waitfor pageStack.depth === 2 && !pageStack.busy
+expect pageStack.currentItem.headerTools.title === "Add alarm"
 expect pageStack.currentItem.daysOfWeek === "mtwTfsS"
 # A gap between the buttons at the bottom
 expect __steps.item("buttonsRow").spacing > 0
@@ -79,6 +80,7 @@ expect pageStack.get(0).data[0].resources[0].count === 2
 # click takes the first row of the list
 click alarmItem
 waitfor pageStack.depth === 2 && !pageStack.busy
+expect pageStack.currentItem.headerTools.title === "Edit alarm"
 expect pageStack.currentItem.daysOfWeek === "mwfsS"
 wait 500
 shot 05-portrait-edit
