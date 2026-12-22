@@ -18,6 +18,7 @@ Item {
             property int minute
             property string daysOfWeek: "unchanged"
             property bool enabled: false
+            property int maximalTimeoutSnoozeCount: 0
             property int saves: 0
             function save() {
                 saves++
@@ -97,6 +98,7 @@ Item {
             tryCompare(root.app.pageStack, "busy", false)
             compare(alarm.daysOfWeek, "")
             verify(alarm.enabled)
+            compare(alarm.maximalTimeoutSnoozeCount, 2)
             compare(alarm.saves, 1)
             compare(root.app.pageStack.depth, 1)
         }

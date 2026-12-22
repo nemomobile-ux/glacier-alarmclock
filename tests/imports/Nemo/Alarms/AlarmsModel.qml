@@ -15,6 +15,7 @@ ListModel {
             property int minute
             property string daysOfWeek
             property bool enabled
+            property int maximalTimeoutSnoozeCount
             function save() {
                 alarmsModel.saveAlarm(alarm)
             }
