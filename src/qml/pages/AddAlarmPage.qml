@@ -158,6 +158,8 @@ Page {
                 alarm.minute = timePicker.currentTime.getMinutes();
                 alarm.daysOfWeek = mainPage.daysOfWeek
                 alarm.enabled = true;
+                // Not answered: glacier-alarm-listener stops the ringing, timed snoozes it twice, then closes it
+                alarm.maximalTimeoutSnoozeCount = 2
                 alarm.save();
                 window.pageStack.pop();
 
