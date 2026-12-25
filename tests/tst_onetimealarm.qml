@@ -1,5 +1,6 @@
 import QtQuick
 import QtTest
+import Nemo
 import Nemo.Controls
 
 // Runs the application window with the stand-in of Nemo.Alarms in imports
@@ -101,6 +102,34 @@ Item {
             compare(alarm.maximalTimeoutSnoozeCount, 2)
             compare(alarm.saves, 1)
             compare(root.app.pageStack.depth, 1)
+        }
+
+        // 25:99 is shown in red, does not move the dial and cannot be saved; the dial makes the field valid again
+        function test_invalidTime() {
+            const selected = createTemporaryObject(alarmComponent, root, { hour: 7, minute: 30, daysOfWeek: "" })
+            const page = pushPage(null, selected)
+            const field = find(page, (item) => item.inputMask !== undefined)[0]
+            const picker = find(page, (item) => item instanceof TimePicker)[0]
+            const save = find(page, (item) => item.text === "Update" && item.clicked !== undefined)[0]
+            compare(field.text, "07:30")
+            verify(save.enabled)
+
+            field.forceActiveFocus()
+            field.cursorPosition = 0
+            for (const digit of "2599") {
+                keyClick(digit)
+            }
+            keyClick(Qt.Key_Return)
+            compare(field.text, "25:99")
+            compare(Qt.formatTime(picker.currentTime, "hh:mm"), "07:30")
+            verify(Qt.colorEqual(field.color, Theme.destructiveColor))
+            verify(!save.enabled)
+
+            picker.currentTime = new Date(2000, 1, 1, 8, 15)
+            compare(field.text, "08:15")
+            verify(Qt.colorEqual(field.color, Theme.textColor))
+            verify(save.enabled)
+            popPage()
         }
 
         // The days of the previous alarm must not stay selected for a new one

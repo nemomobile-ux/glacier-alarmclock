@@ -69,9 +69,21 @@ expect pageStack.get(0).data[0].resources[0].get(1).daysOfWeek === ""
 wait 500
 shot 04-portrait-two-alarms
 
-# Cancel adds nothing
+# Cancel adds nothing. 25:99 before it: red, the dial keeps its time, Add is off
 click addAlarmButton
 waitfor pageStack.depth === 2 && !pageStack.busy
+click timeField
+key Left
+key Left
+key Left
+key Left
+key Left
+type 2599
+key Return
+wait 500
+shot 10-portrait-invalid-time
+expect __steps.item("timeField").text === "25:99"
+expect !__steps.item("saveButton").enabled
 click cancelButton
 waitfor pageStack.depth === 1 && !pageStack.busy
 expect pageStack.get(0).data[0].resources[0].count === 2
