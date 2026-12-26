@@ -93,8 +93,14 @@ Page {
                 horizontalAlignment: TextInput.AlignHCenter
                 inputMethodHints: Qt.ImhDigitsOnly
                 inputMask: "00:00;_"
+                // The mask takes any digits, also 25:99
+                readonly property bool timeValid: /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(timeField.text)
+                color: timeField.timeValid ? Theme.textColor : Theme.destructiveColor
 
                 onEditingFinished: {
+                    if (!timeField.timeValid) {
+                        return
+                    }
                     var values = text.split(":")
                     timePicker.currentTime = new Date(2000, 1, 1, values[0], values[1])
                 }
@@ -145,6 +151,7 @@ Page {
             id: saveButton
             text: (selectedAlarm !== null) ? qsTr("Update") : qsTr("Add")
             primary: true;
+            enabled: timeField.timeValid
             width: (parent.width - parent.spacing) / 2
             onClicked: {
                 var alarm;
