@@ -8,3 +8,8 @@ Name[ru]=Часы
 Name[cs]=Hodiny
 Name[de]=Uhr
 Name[ar]=الساعة
+
+[X-Sailjail]
+Permissions=
+OrganizationName=org.nemomobile
+ApplicationName=glacier-alarmclock

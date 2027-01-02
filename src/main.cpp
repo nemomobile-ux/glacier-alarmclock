@@ -15,7 +15,7 @@
 int main(int argc, char* argv[])
 {
     QGuiApplication* app = GlacierApp::app(argc, argv);
-    app->setOrganizationName("NemoMobile");
+    app->setOrganizationName("org.nemomobile");
 
     //    QScreen* sc = app->primaryScreen();
     //    if (sc) {
